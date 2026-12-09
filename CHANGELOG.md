@@ -9,6 +9,16 @@ number and no tags** — you install whatever `main` has, with `./install.sh`
 
 History starts here: earlier work is in the git log, not in this file.
 
+## 2026-12-09
+
+### Changed
+
+- **`slack` now watches for the answer after sending.** When a message asks something or expects a
+  reaction, the skill starts `watch-reply.sh` in the background, checking after 1, 2, 3, 5, 8 and 13
+  minutes (about half an hour). As soon as someone answers, the session brings the reply back without
+  being asked and suggests the next step, such as running what was just approved; it still waits for
+  your go-ahead before acting. Set `WATCH_SCHEDULE` to change the intervals.
+
 ## 2026-11-18
 
 ### Removed
