@@ -230,6 +230,20 @@ The `MSG_TS` value (e.g., `1772479430.645059`) is needed to send thread replies 
 
 **Important:** Always confirm the message content and recipient with the user before sending.
 
+### Watch for the answer after sending
+
+Every message sent on the user's behalf that asks something or expects a reaction (a question, a proposal, a request, an "o que acham?") is followed by a watch for the answer. Skip it only for messages that close a loop and expect nothing back (a plain "obrigado", a done notice nobody has to act on), or when the user says not to watch.
+
+1. Capture the timestamp of the sent message (see above).
+2. Start the watcher in the background with the Bash tool's `run_in_background: true`, never with `&`, so the session is re-invoked when it exits:
+   ```bash
+   ~/.claude/skills/slack/watch-reply.sh <CHANNEL_ID> <SENT_TS> [<THREAD_TS>]
+   ```
+   Pass `<THREAD_TS>` when the message went into a thread. It checks after 1, 2, 3, 5, 8 and 13 minutes (about 32 minutes in all; `WATCH_SCHEDULE` changes it) and ignores the user's own messages.
+3. Tell the user in one line that the watch is running, and keep working on whatever else is in progress. Do not poll the output yourself.
+4. When it exits 0, bring the answer into the conversation without waiting to be asked: who answered, what they said (quote it short), and **what it means for the next step**: an approval means the proposed action can run now, a question needs an answer drafted, an objection needs the plan revisited. Suggest that next step concretely (the command to run, the reply to send), and still wait for the user's go-ahead before acting on it or sending anything else.
+5. When it exits 2 (no answer), say so in one line and offer to watch longer or to send a reminder later. Do not restart it on your own.
+
 ### Sending a message with file attachments
 
 When the user wants to send a message along with images or files, follow this pattern:
