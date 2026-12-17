@@ -46,7 +46,6 @@ The top-level custom skills from this repository:
 - `refactor-components`
 - `release`
 - `security-review`
-- `slack`
 - `todo-resolver`
 
 Third-party skill from `thirdparty-skills.json`:
@@ -277,7 +276,6 @@ rm -f ~/.agents/skills/refactor-code
 rm -f ~/.agents/skills/refactor-components
 rm -f ~/.agents/skills/release
 rm -f ~/.agents/skills/security-review
-rm -f ~/.agents/skills/slack
 rm -f ~/.agents/skills/todo-resolver
 rm -f ~/.agents/skills/frontend-slides
 ```
