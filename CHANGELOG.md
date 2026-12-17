@@ -11,6 +11,12 @@ History starts here: earlier work is in the git log, not in this file.
 
 ## 2026-12-16
 
+### Removed
+
+- **`slack` left the collection.** It became a personal skill tuned to its owner's own tone and
+  workflow, so it no longer ships here. If you installed it, `./uninstall.sh` (or deleting the
+  `~/.claude/skills/slack` link) cleans it up.
+
 ### Added
 
 - **`/ask` — make Claude ask before acting.** Invoke it (optionally with a task) and Claude asks you
