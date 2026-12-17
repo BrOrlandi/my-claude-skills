@@ -9,6 +9,14 @@ number and no tags** — you install whatever `main` has, with `./install.sh`
 
 History starts here: earlier work is in the git log, not in this file.
 
+## 2026-12-16
+
+### Added
+
+- **`/ask` — make Claude ask before acting.** Invoke it (optionally with a task) and Claude asks you
+  its open questions through the AskUserQuestion picker, with options to choose from, then carries on
+  with your answers. Explicit only: it never triggers on its own.
+
 ## 2026-12-09
 
 ### Changed
