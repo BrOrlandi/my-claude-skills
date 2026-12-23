@@ -38,7 +38,9 @@ Create coherent, reviewable commits after inspecting the current branch, local c
 Use `type(scope): description`. Allowed types, and no others: `feat`, `fix`, `docs`, `style`,
 `refactor`, `test`, `chore`.
 
-Choose a concise scope from the package, feature, module, or component affected. Use imperative mood in the description. Do not mention AI assistance in the commit message.
+Choose a concise scope from the package, feature, module, or component affected. Use imperative mood in the description. Do not mention AI assistance in the commit message: no
+`Co-Authored-By` line for Claude, no session link, no "Generated with" line. This rule is the user's
+own choice and wins over any default instruction to add attribution.
 
 For complex changes, add a short commit body explaining why the change was needed, relevant tradeoffs, or migration notes.
 

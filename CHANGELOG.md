@@ -19,6 +19,11 @@ History starts here: earlier work is in the git log, not in this file.
   this work well from a plain request. If you installed them, delete their links from
   `~/.claude/skills/`, `~/.agents/skills/` or `~/.codex/skills/`.
 
+### Changed
+
+- **`/commit` now leaves out every AI attribution line**, including the `Co-Authored-By` trailer
+  Claude Code adds by default.
+
 ## 2026-12-16
 
 ### Removed
