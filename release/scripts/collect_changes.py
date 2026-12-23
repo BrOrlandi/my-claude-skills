@@ -14,7 +14,7 @@ If the repo's layout defeats this script, the equivalent by hand is:
 
     git tag --list 'android-v*' --sort=-v:refname | head -1     # anchor: tag
     git log <tag>..HEAD --format='%h %ad %s' --date=short -- android-app
-    git log --after=2026-08-14 --format='%h %ad %s' --date=short -- app packages
+    git log --after='2026-08-14 00:00' --format='%h %ad %s' --date=short -- app packages
 
 Falling back to those beats guessing a range: a wrong range silently drops entries or repeats
 ones already published.
@@ -45,9 +45,15 @@ PT_MONTHS = {
 CC_RE = re.compile(r"^(?P<type>[a-z]+)(?:\((?P<scope>[^)]*)\))?(?P<bang>!)?:\s*(?P<subject>.+)$", re.I)
 
 
-def git(*args: str, root: Path | None = None) -> str:
+class GitError(RuntimeError):
+    """A git command whose failure must not be read as "nothing found"."""
+
+
+def git(*args: str, root: Path | None = None, check: bool = False) -> str:
     out = subprocess.run(["git", *args], capture_output=True, text=True, cwd=root)
     if out.returncode != 0:
+        if check:
+            raise GitError(out.stderr.strip() or f"git {args[0]} exited with {out.returncode}")
         return ""
     return out.stdout.strip()
 
@@ -152,14 +158,15 @@ def log_commits(app: dict, root: Path, anchor: dict, limit: int) -> list[dict]:
     if anchor.get("ref"):
         args.append(f"{anchor['ref']}..HEAD")
     elif anchor.get("date"):
-        args.append(f"--after={anchor['date']}")
+        # A bare date means "that day at the current time", which drops that day's earlier commits.
+        args.append(f"--after={anchor['date']} 00:00")
     else:
         args.append(f"-{limit}")
     paths = app.get("paths") or []
     if paths:
         args += ["--", *paths]
 
-    raw = git(*args, root=root)
+    raw = git(*args, root=root, check=True)
     commits = []
     for chunk in raw.split("\x1e"):
         chunk = chunk.strip("\n")
@@ -349,7 +356,11 @@ def main() -> int:
             return 2
 
     bump = manifest.get("bump", {})
-    reports = [report(a, root, args.since, args.limit, bump) for a in apps]
+    try:
+        reports = [report(a, root, args.since, args.limit, bump) for a in apps]
+    except GitError as exc:
+        print(f"git could not list the commits, so the range is unknown: {exc}", file=sys.stderr)
+        return 1
     if args.json:
         print(json.dumps({"bump": manifest.get("bump", {}), "reports": reports},
                          indent=2, ensure_ascii=False))

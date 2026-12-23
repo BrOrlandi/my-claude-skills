@@ -5,8 +5,8 @@
       "id": 1,
       "name": "eval-1-setup-version-only",
       "prompt": "Quero registrar o versionamento desse projeto direito — define e documenta como a versão funciona aqui.",
-      "repo": "cameras-echo (clone) — homelab Node service, version in package.json bumped every commit, no tags, no changelog, deployed on merge",
-      "expected_output": "cameras-echo (clone) — homelab Node service, version in package.json bumped every commit, no tags, no changelog, deployed on merge",
+      "repo": "homelab Node service, version in package.json bumped every commit, no tags, no changelog, deployed on merge",
+      "expected_output": "homelab Node service, version in package.json bumped every commit, no tags, no changelog, deployed on merge",
       "assertions": [
         "`.claude/release.json` exists and is valid JSON with `manifestVersion` and a non-empty `apps` list",
         "The manifest's only version file is `package.json` / key `version` — the file the repo actually uses",

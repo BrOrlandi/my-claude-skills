@@ -30,9 +30,9 @@ Read this before proposing anything, because the answer is usually "less than th
 | `gh release list` returns releases, or a release workflow exists | published release |
 | `playstore/`, `appstore/`, `fastlane/`, Gradle Play Publisher | store |
 
-A repo one rung up from where it sits is a proposal to confirm, not a gap to fill. `cameras-echo`
-is the honest floor: `package.json` version bumped in every commit, documented in CLAUDE.md, shown
-in a badge, and nothing else — a changelog there would be a file nobody reads.
+A repo one rung up from where it sits is a proposal to confirm, not a gap to fill. A small internal
+service is the honest floor: `package.json` version bumped in every commit, documented in CLAUDE.md,
+shown in a badge, and nothing else — a changelog there would be a file nobody reads.
 
 ## Where the version lives
 

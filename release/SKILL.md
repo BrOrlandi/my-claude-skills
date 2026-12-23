@@ -1,19 +1,13 @@
 ---
 name: release
 description: >-
-  Establish and then run a repository's release convention: semantic version bump, changelog
-  and release notes written from the commits since the last release, git tag, GitHub release
-  with versioned assets, in-app or public changelog screens, and app store notes. The first
-  time it runs in a repo it detects the stack (web app, Android, iOS, macOS/desktop binary,
-  library/CLI, or a monorepo holding several apps), agrees the convention with the user, and
-  records it in `.claude/release.json` plus a short CLAUDE.md section — so every later run,
-  and any agent working without this skill, knows where the version lives, which changelog
-  to update, and how the release is published. Use this skill whenever the user mentions
-  release notes, changelog, novidades, semantic versioning, "fechar uma versão", "nova
-  versão", "subir a versão", "bump", tags, GitHub releases, publishing a build to a store, or
-  asks what changed since the last release. Also offer it proactively right after a PR is
-  created or merged and after finishing a user-facing feature, when the repo has a release
-  convention configured — and use it to set one up for a project that has none.
+  Set up and run a repository's release convention: version bump, changelog and release notes from
+  the commits since the last release, git tag, GitHub release, in-app changelog and app store notes.
+  The first run records the convention in `.claude/release.json` and CLAUDE.md; later runs follow it.
+  Use when the user mentions a release, release notes, changelog, novidades, bump, tags, "fechar uma
+  versão", "nova versão", "subir a versão", publishing a build to a store, or asks what changed since
+  the last release. Also offer it after finishing a user-facing feature in a repo that already has
+  `.claude/release.json`.
 argument-hint: "[setup|notes|publish] [app]"
 ---
 
@@ -85,7 +79,7 @@ grep -rn -iE 'release|changelog|version' CLAUDE.md README.md 2>/dev/null | head 
 ```
 
 Code-embedded changelogs don't show up in a filename search — a screen inside the app is the
-most common target in your repos, so grep for it:
+common target, so grep for it:
 
 ```bash
 grep -rniE 'release[-_ ]?notes|changelog|novidades' --include='*.ts' --include='*.tsx' \
@@ -210,7 +204,8 @@ python3 ~/.claude/skills/release/scripts/collect_changes.py --app <id>
 It resolves the anchor, lists the commits scoped to the unit's paths, marks breaking changes,
 reads the current version, and proposes the next one. Add `--json` when you want the raw data.
 If the repo's layout defeats it, the script's header documents the equivalent git commands — fall
-back to those rather than guessing a range.
+back to those rather than guessing a range. An error from it means the range is unknown, not that
+there is nothing to release: fix the anchor or pass `--since`.
 
 ### 3. Decide what earns an entry
 
@@ -248,6 +243,9 @@ Follow the shape of the file you are editing, one target at a time, newest first
 `references/writing-changelogs.md` covers the three registers (explaining file, in-app line,
 store blurb), language and diacritics, and the traps — leaking admin-only or internal features
 into a public target, and technical description where user-facing impact belongs.
+
+When a target has a character limit, count the final text with a command (`wc -m`), per language,
+and shorten until it fits. Do not estimate.
 
 Honor `audience` from the manifest. A target marked `public` never mentions a feature the
 manifest or the user flags as internal, even when it is the biggest change in the release.
@@ -342,13 +340,6 @@ Testing tracks reaching invited testers are low-risk and fine to complete direct
 
 Never delete or overwrite a published tag, release, or store version to correct an error. Never
 reuse a build counter. Both leave users on artifacts that no longer match their version.
-
-## Working from the pr skill
-
-After a PR is created or merged, check for `.claude/release.json`. If it exists and the branch's
-commits touch a unit with changelog targets, offer the changelog update in one sentence and let
-the user decide. If there is no manifest, stay quiet — a repo without a release convention is not
-asking for one at PR time. Offer setup only when the user brings it up.
 
 ## References
 

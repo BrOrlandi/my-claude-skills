@@ -25,6 +25,8 @@ History starts here: earlier work is in the git log, not in this file.
   Claude Code adds by default.
 - **`jira` keeps the last used project in `jira/config.json`**, like the other skills, instead of
   `jira/.config.json`. Rename yours to keep the setting.
+- **`release` no longer offers a changelog update after every PR.** It still offers one after a
+  user-facing feature in a repo that has a release convention.
 
 ### Fixed
 
@@ -32,6 +34,8 @@ History starts here: earlier work is in the git log, not in this file.
   did not have it installed. The report also no longer breaks when a period has many issues.
 - **`jira` no longer suggests `jira issue move --no-input`**, a flag that command does not have, and
   its quick example for creating an issue now goes through approval and the duplicate check.
+- **`release` no longer misses commits made on the day of the last entry**, and a git error is reported
+  instead of being shown as "nothing to release".
 
 ## 2026-12-16
 

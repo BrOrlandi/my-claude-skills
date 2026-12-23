@@ -56,7 +56,7 @@ Name assets so a download outside the page still says what it is:
 
 | version | asset |
 |---|---|
-| `2.1.1` | `banco-bruno-v2-1-1.apk` |
+| `2.1.1` | `my-app-v2-1-1.apk` |
 | `1.5.0` | `BT-Battery-Notifier-1.5.0.zip` |
 
 Copy rather than rename when local tooling expects the unversioned path (`dist/app.apk` for
