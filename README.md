@@ -126,7 +126,7 @@ The git workflows now live in the `commit` and `pr` skills (invoke with `/commit
 
 | Command                 | Description                                                                                 |
 | ----------------------- | ------------------------------------------------------------------------------------------- |
-| **/sync-env-to-github** | Sync environment variables to GitHub environment secrets (Production/staging)               |
+| **/sync-env-to-github** | Copy variables from a local env file to GitHub environment secrets, without exposing values |
 
 ## Hooks
 

@@ -1,71 +1,66 @@
+---
+description: Copy environment variables from a local env file to GitHub environment secrets, without exposing the values
+argument-hint: "<VAR_NAME ...> [from <env file>] [to <environment ...>]"
+allowed-tools: Bash(gh repo view:*), Bash(gh api:*), Bash(gh secret list:*), Bash(gh secret set:*), Bash(git ls-files:*), Bash(git check-ignore:*), Read, Edit, AskUserQuestion
+---
+
 # Sync Environment Variables to GitHub
 
-Add or update environment secrets on GitHub for the Production and staging environments using the `gh` CLI.
+Set GitHub **environment secrets** from the values in local env files: `$ARGUMENTS`
 
-## Instructions
+**Never show or type a secret value.** Do not open the env files with a reading tool, print a value, or put
+one in a command, a message or a commit. Values go from the file straight to `gh`.
 
-When the user asks to sync, add, or update environment variables on GitHub, follow these steps:
-
-### 1. Identify the variables and values
-
-- The user will specify which env var names to sync (e.g., `MICROSOFT_CLIENT_ID`, `NEW_API_KEY`).
-- Look for values in these local files (in order of priority):
-  1. `.env.production.local` and `.env.staging.local` (if different per environment)
-  2. `apps/api/.env` (shared dev values)
-  3. `apps/api/.env.example`
-- If values are empty in local files, ask the user to provide them.
-- If the same value should be used for both environments, confirm with the user.
-
-### 2. Set the secrets on GitHub
-
-Use `gh secret set` with the `--env` flag for each environment. Pipe the value via echo to avoid it appearing in shell history:
+## 1. Find out where things are
 
 ```bash
-echo "VALUE" | gh secret set VAR_NAME --env Production
-echo "VALUE" | gh secret set VAR_NAME --env staging
+gh repo view --json nameWithOwner -q .nameWithOwner
+gh api 'repos/{owner}/{repo}/environments' --jq '.environments[].name'      # names are case-sensitive
+git ls-files -co -- '.env*' '**/.env*' ':!:**/node_modules/**'
 ```
 
-The GitHub environments for this repo are:
-- **Production** (case-sensitive)
-- **staging** (case-sensitive, lowercase)
-- **Preview** (case-sensitive, exists but rarely used for secrets)
+- **Source file** of each environment: the one the user named, else the env file that matches it
+  (`.env.production.local` for Production), else the only env file that defines the variable. Never use a
+  template such as `.env.example` as a source.
+- **Environments**: the ones the user named. If they named none, ask which.
+- If the same file would feed production and another environment, ask first: development values often
+  should not reach production.
 
-### 3. Verify the secrets were set
+List the names that have a value, without the values:
 
 ```bash
-gh secret list --env Production | grep VAR_NAME
-gh secret list --env staging | grep VAR_NAME
+sed -nE 's/^(export +)?([A-Za-z_][A-Za-z0-9_]*)=.+$/\2/p' <env file>
 ```
 
-### 4. Update local env template files
+A variable missing from that list has no value. Ask the user to put it in the env file, not in the chat. If
+they already pasted a value in the chat, warn that it is now in the conversation history.
 
-After setting secrets on GitHub, also update the env template/example files if the variable is new:
-- `.env.production.example` - add the variable name with empty value
-- `.env.staging.example` - add the variable name with empty value
-- `.env.production.local` - add the variable name (with or without value)
-- `.env.staging.local` - add the variable name (with or without value)
-- `apps/api/.env.example` - add the variable name with the value or a placeholder
+## 2. Set the secrets
 
-### 5. Summary
+```bash
+grep -E '^(export +)?(VAR_ONE|VAR_TWO)=' <env file> | gh secret set -f - --env <environment>
+```
 
-After completion, list:
-- Which variables were set
-- Which environments were updated
-- Remind the user to re-deploy if the running services need the new variables
+`grep` keeps only the first line of a value that spans several. For one of those (a private key, for
+example), ask the user to save it to its own file and run `gh secret set VAR_ONE --env <environment> < <file>`.
 
-## Example usage
+This overwrites secrets that already exist, and GitHub cannot show the old values. When a variable already
+exists in a production environment and the user did not ask to update it, ask before overwriting.
 
-User: "Add STRIPE_API_KEY to github environments with value sk_live_xxx"
+## 3. Verify
 
-Actions:
-1. `echo "sk_live_xxx" | gh secret set STRIPE_API_KEY --env Production`
-2. `echo "sk_live_xxx" | gh secret set STRIPE_API_KEY --env staging`
-3. Verify with `gh secret list --env Production | grep STRIPE_API_KEY`
-4. Update `.env.production.example`, `.env.staging.example`, etc.
+```bash
+gh secret list --env <environment> --json name,updatedAt
+```
 
-## Notes
+Each variable must be there with a time from this run.
 
-- Secrets are write-only on GitHub - you cannot read their values back, only verify they exist.
-- The target repo is the current repository — detect it with `gh repo view --json nameWithOwner -q '.nameWithOwner'` rather than hardcoding one.
-- All env vars for this project are stored as **environment secrets** (not environment variables or repo-level secrets).
-- Use `gh secret list --env <ENV_NAME>` to see all current secrets for an environment.
+## 4. Update the templates
+
+If a variable is new, add its **name only**, or an obvious placeholder, to the env templates the repo already
+tracks (`.env.example` and the like). Do not create templates or touch local env files.
+
+## 5. Report
+
+The variables set, in which environments and from which file, the templates changed, and that running
+services need a new deploy to pick them up.

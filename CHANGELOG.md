@@ -48,6 +48,9 @@ History starts here: earlier work is in the git log, not in this file.
   restart the `full-auto` loop.
 - **`pr-screenshots` no longer stashes or reverts your working tree.** Temporary code changes happen in a
   throwaway worktree. Labels with backslashes no longer break the PR update.
+- **`/sync-env-to-github` keeps secret values out of the shell history and the conversation.** They go
+  straight from the env file to `gh`. It also finds the repo's environments and env files instead of
+  assuming one project's layout.
 
 ## 2026-12-16
 
