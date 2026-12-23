@@ -7,6 +7,5 @@
   "rateLimits": true,
   "pace": true,
   "resets": true,
-  "caveman": true,
   "lastPrompt": true
 }

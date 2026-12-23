@@ -9,6 +9,13 @@ number and no tags** — you install whatever `main` has, with `./install.sh`
 
 History starts here: earlier work is in the git log, not in this file.
 
+## 2026-12-23
+
+### Removed
+
+- **The statusline no longer shows the caveman badge.** The reset-times row now ends at the weekly
+  reset, and the `caveman` key in `statusline/config.json` does nothing: you can delete it.
+
 ## 2026-12-16
 
 ### Removed

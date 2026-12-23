@@ -7,7 +7,7 @@ tracking with pace projection on both windows, and the prompt you last sent. Eve
 ```
 my-claude-skills │ main │ Claude Opus 4.7 (1M context) · xhigh │ █████████░░░░░░░░░░░ 45%
 current: ●●●●◍◍◍◍○○○○○○○○○○○○ 22% ↓ | weekly: ●●●●●●●●●◍○○○○○○○○○○ 45% | pace: ↓
-resets 4:00pm (4h10m)               | resets Thu, 4:00pm | caveman off
+resets 4:00pm (4h10m)               | resets Thu, 4:00pm
 ❯ review the auth middleware and tell me what breaks under load
 ```
 
@@ -78,14 +78,13 @@ It follows the `pace` config key.
 
 Dot-bar colors (current): dim <30% · green <60% · yellow <80% · orange <90% · red ≥90%.
 
-## Line 3 — reset times + caveman badge
+## Line 3 — reset times
 
 Each reset is padded out to start under the usage segment it belongs to, so the weekly reset
 sits below `weekly:`.
 
 - 5-hour reset as `h:mmam/pm` with time remaining in parentheses
 - 7-day reset as `h:mmam/pm` if within 24h, otherwise `Weekday, h:mmam/pm`
-- **`caveman <mode>`** (dim, lowercase) — shows the active mode of the [caveman](https://github.com/JuliusBrussee/caveman) plugin (`caveman full`, `caveman ultra`, …), or `caveman off` when inactive. Reads `$CLAUDE_CONFIG_DIR/.caveman-active` (default `~/.claude/.caveman-active`); symlinks rejected, contents capped at 64 bytes, mode whitelisted. If no rate-limits row exists, the badge falls back to its own line.
 
 ## Line 4 — your last prompt
 
@@ -114,7 +113,6 @@ cp statusline/config.example.json statusline/config.json
   "rateLimits": true,
   "pace": true,
   "resets": true,
-  "caveman": true,
   "lastPrompt": true
 }
 ```
@@ -129,7 +127,6 @@ cp statusline/config.example.json statusline/config.json
 | `rateLimits` | The `current:` / `weekly:` usage bars (line 2) |
 | `pace` | Both pace arrows — the bare one after `current:` and `pace: ↓` — the over-pace `ideal` / `pause` hint, and the dim `◍` elapsed-time region inside both dot bars (line 2) |
 | `resets` | The reset-times row (line 3) |
-| `caveman` | The caveman badge (line 3) |
 | `lastPrompt` | The `❯ your last prompt…` row |
 
 `config.json` is **gitignored**, so your choices survive a `git pull` and never get published. Any

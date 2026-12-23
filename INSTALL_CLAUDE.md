@@ -309,18 +309,17 @@ Then walk the rows:
 | --- | ----- |
 | 1 | project · git branch · model + effort level · context bar (colour-coded, goes 💀 red past 80%) |
 | 2 | rate-limit usage — 5-hour window, 7-day window, each with a pace arrow projecting whether you'll blow that limit at the current burn rate, and a dim `◍` region in the bar marking the time that passed without being spent; when a window runs over pace it also shows the share you should be at (`ideal`) and how long a full stop takes to get back on pace (`pause`) (Pro/Max only) |
-| 3 | when each limit resets, plus the active [caveman](https://github.com/JuliusBrussee/caveman) mode if that plugin is installed |
+| 3 | when each limit resets |
 | 4 | `❯ your last prompt`, truncated — needs the last-prompt hooks from Step 4b |
 
 Ask **which rows they want**, offering "all of it" as the default and letting them drop any of:
-`project`, `branch`, `model`, `effort`, `context`, `rateLimits`, `pace`, `resets`, `caveman`,
-`lastPrompt`.
+`project`, `branch`, `model`, `effort`, `context`, `rateLimits`, `pace`, `resets`, `lastPrompt`.
 
 If they drop anything, write their choice to `$REPO/statusline/config.json` (gitignored, survives a
 `git pull`, template in `config.example.json`) — only the keys set to `false` are needed:
 
 ```json
-{ "caveman": false, "pace": false }
+{ "resets": false, "pace": false }
 ```
 
 Re-run the preview command so they see the result, and adjust if they change their mind.
