@@ -64,13 +64,13 @@ jira issue list --plain --paginate 5
 
 ## Project Selection
 
-The skill stores the last used project in `.config.json` (gitignored). Before creating or listing issues, read this file to get the default project:
+The skill stores the last used project in `config.json` (gitignored; template in `config.example.json`). Before creating or listing issues, read it to get the default project:
 
 ```bash
-cat /Users/brunoorlandi/Projects/my-claude-skills/jira/.config.json
+cat ~/.claude/skills/jira/config.json 2>/dev/null
 ```
 
-Use the `lastProject` value as the default `-p` flag. After successfully using a different project, update the file.
+Use the `lastProject` value as the default `-p` flag. If the file does not exist, use the CLI's own default project. After successfully using a different project, write it to the file.
 
 ## Creating Issues
 
@@ -128,8 +128,8 @@ To assign via REST API (the CLI `--no-input` flag is not supported on `jira issu
 
 ```bash
 JIRA_CONFIG="${JIRA_CONFIG_FILE:-$HOME/.config/.jira/.config.yml}"
-JIRA_URL=$(python3 -c "import yaml; print(yaml.safe_load(open('$JIRA_CONFIG'))['server'].rstrip('/'))")
-JIRA_EMAIL=$(python3 -c "import yaml; print(yaml.safe_load(open('$JIRA_CONFIG'))['login'])")
+JIRA_URL=$(sed -n 's/^server:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | head -1 | sed 's:/*$::')
+JIRA_EMAIL=$(sed -n 's/^login:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | head -1)
 
 # Get current user's account ID
 ACCOUNT_ID=$(curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" "$JIRA_URL/rest/api/3/myself" | python3 -c "import sys,json; print(json.load(sys.stdin)['accountId'])")
@@ -189,9 +189,8 @@ curl -s -X POST -u "$JIRA_EMAIL:$JIRA_API_TOKEN" -H "Content-Type: application/j
 
 ### Create an issue
 
-```bash
-jira issue create -tTask -s "Summary text" --no-input
-```
+Follow [Creating Issues](#creating-issues): draft, approval, duplicate check, then the POST. Do not call
+`jira issue create` directly, since it skips those steps.
 
 ## Comments with @Mentions
 
@@ -221,8 +220,8 @@ Search for users via REST API:
 
 ```bash
 JIRA_CONFIG="${JIRA_CONFIG_FILE:-$HOME/.config/.jira/.config.yml}"
-JIRA_URL=$(python3 -c "import yaml; print(yaml.safe_load(open('$JIRA_CONFIG'))['server'].rstrip('/'))")
-JIRA_EMAIL=$(python3 -c "import yaml; print(yaml.safe_load(open('$JIRA_CONFIG'))['login'])")
+JIRA_URL=$(sed -n 's/^server:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | head -1 | sed 's:/*$::')
+JIRA_EMAIL=$(sed -n 's/^login:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | head -1)
 
 curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" "$JIRA_URL/rest/api/3/user/search?query=NAME"
 ```
@@ -277,7 +276,7 @@ Output is grouped by user, with a summary count of each action type and chronolo
 
 ## Important Notes
 
-- Always use `--no-input` flag to avoid interactive prompts that hang.
+- Pass `--no-input` to `jira issue comment add` to avoid interactive prompts that hang. `jira issue move` does not accept it.
 - Always use `--raw` when you need to extract structured data (account IDs, status IDs, etc.).
 - For full CLI command reference, see `references/jira-cli-reference.md`.
 - For REST API details (ADF format, auth, delete/edit comments), see `references/jira-rest-api.md`.

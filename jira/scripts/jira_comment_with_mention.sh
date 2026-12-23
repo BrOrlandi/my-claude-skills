@@ -30,19 +30,9 @@ else
     exit 1
   fi
 
-  JIRA_URL=$(python3 -c "
-import yaml, sys
-with open(sys.argv[1]) as f:
-    cfg = yaml.safe_load(f)
-print(cfg.get('server', '').rstrip('/'))
-" "$JIRA_CONFIG")
+  JIRA_URL=$(sed -n 's/^server:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | head -1 | sed 's:/*$::')
 
-  JIRA_EMAIL=$(python3 -c "
-import yaml, sys
-with open(sys.argv[1]) as f:
-    cfg = yaml.safe_load(f)
-print(cfg.get('login', ''))
-" "$JIRA_CONFIG")
+  JIRA_EMAIL=$(sed -n 's/^login:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | head -1)
 
   : "${JIRA_API_TOKEN:?JIRA_API_TOKEN env var is required. Get one at https://id.atlassian.com/manage-profile/security/api-tokens}"
 

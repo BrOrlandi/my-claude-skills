@@ -18,6 +18,9 @@ jira issue list --raw                  # JSON output
 ```
 
 ### Create an issue
+
+Syntax only. To create an issue, follow "Creating Issues" in `SKILL.md`, which adds approval and duplicate checks.
+
 ```bash
 jira issue create -tTask -s "Summary" --no-input
 jira issue create -tBug -s "Summary" -yHigh --no-input
@@ -25,8 +28,8 @@ jira issue create -tBug -s "Summary" -yHigh --no-input
 
 ### Move/transition an issue
 ```bash
-jira issue move ISSUE-KEY "In Progress" --no-input
-jira issue move ISSUE-KEY "Done" --no-input
+jira issue move ISSUE-KEY "In Progress"
+jira issue move ISSUE-KEY "Done"
 ```
 
 ### Assign an issue
@@ -48,7 +51,7 @@ jira sprint list --state active --plain
 
 ## Important Flags
 
-- `--no-input`: Skip interactive prompts (required for non-interactive use)
+- `--no-input`: Skip interactive prompts on `issue create` and `issue comment add`. `issue move` does not accept it
 - `--raw`: Output raw JSON (useful for extracting account IDs and other metadata)
 - `--plain`: Plain text table output
 - `-p PROJECT`: Override default project
@@ -63,4 +66,4 @@ Contains: server URL, login email, default project, board ID.
 
 - The `jira issue comment add` command does NOT support @mentions. Comments added this way render `@Name` as plain text without notifications.
 - No built-in way to search users by name to get their account ID.
-- Interactive commands (without `--no-input`) will hang in non-interactive environments.
+- Commands that prompt will hang in non-interactive environments: pass `--no-input` where it is accepted, or use the REST API.

@@ -21,19 +21,9 @@ if [ ! -f "$JIRA_CONFIG" ]; then
   exit 1
 fi
 
-JIRA_URL=$(python3 -c "
-import yaml, sys
-with open(sys.argv[1]) as f:
-    cfg = yaml.safe_load(f)
-print(cfg.get('server', '').rstrip('/'))
-" "$JIRA_CONFIG")
+JIRA_URL=$(sed -n 's/^server:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | head -1 | sed 's:/*$::')
 
-JIRA_EMAIL=$(python3 -c "
-import yaml, sys
-with open(sys.argv[1]) as f:
-    cfg = yaml.safe_load(f)
-print(cfg.get('login', ''))
-" "$JIRA_CONFIG")
+JIRA_EMAIL=$(sed -n 's/^login:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | head -1)
 
 : "${JIRA_API_TOKEN:?JIRA_API_TOKEN env var is required}"
 
@@ -55,7 +45,9 @@ trap "rm -rf $TMPDIR" EXIT
 # Step 1: Fetch all issues (paginated)
 echo "Buscando issues atualizadas nos ultimos ${DAYS} dias..." >&2
 
-ALL_ISSUES="[]"
+# Pages go through files: passed as arguments, a busy period exceeds the OS limit
+mkdir -p "$TMPDIR/pages"
+PAGE=0
 NEXT_TOKEN=""
 
 while true; do
@@ -92,8 +84,8 @@ print(json.dumps({
     exit 1
   fi
 
-  PAGE_ISSUES=$(echo "$RESULT" | python3 -c "import sys,json; print(json.dumps(json.load(sys.stdin).get('issues',[])))")
-  ALL_ISSUES=$(python3 -c "import sys,json; a=json.loads(sys.argv[1]); b=json.loads(sys.argv[2]); print(json.dumps(a+b))" "$ALL_ISSUES" "$PAGE_ISSUES")
+  PAGE=$((PAGE + 1))
+  printf '%s' "$RESULT" > "$TMPDIR/pages/$PAGE.json"
 
   IS_LAST=$(echo "$RESULT" | python3 -c "import sys,json; print(json.load(sys.stdin).get('isLast', True))")
   if [ "$IS_LAST" = "True" ]; then
@@ -106,7 +98,16 @@ print(json.dumps({
   fi
 done
 
-echo "$ALL_ISSUES" > "$TMPDIR/issues.json"
+python3 - "$TMPDIR" "$PAGE" << 'PYEOF'
+import json, sys
+tmpdir, pages = sys.argv[1], int(sys.argv[2])
+issues = []
+for n in range(1, pages + 1):
+    with open(f'{tmpdir}/pages/{n}.json') as f:
+        issues += json.load(f).get('issues', [])
+with open(f'{tmpdir}/issues.json', 'w') as f:
+    json.dump(issues, f)
+PYEOF
 
 NUM_ISSUES=$(python3 -c "import json; print(len(json.loads(open('$TMPDIR/issues.json').read())))")
 echo "Issues encontradas: $NUM_ISSUES" >&2

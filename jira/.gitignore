@@ -1,2 +1,2 @@
-# User-specific config (last used project, preferences)
+# Legacy name of config.json, still ignored so older installs do not commit it
 .config.json

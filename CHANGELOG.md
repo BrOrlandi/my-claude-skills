@@ -23,6 +23,15 @@ History starts here: earlier work is in the git log, not in this file.
 
 - **`/commit` now leaves out every AI attribution line**, including the `Co-Authored-By` trailer
   Claude Code adds by default.
+- **`jira` keeps the last used project in `jira/config.json`**, like the other skills, instead of
+  `jira/.config.json`. Rename yours to keep the setting.
+
+### Fixed
+
+- **`jira` works without PyYAML.** The activity report and the mention script failed on a Python that
+  did not have it installed. The report also no longer breaks when a period has many issues.
+- **`jira` no longer suggests `jira issue move --no-input`**, a flag that command does not have, and
+  its quick example for creating an issue now goes through approval and the duplicate check.
 
 ## 2026-12-16
 

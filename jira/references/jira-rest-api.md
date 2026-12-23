@@ -12,8 +12,8 @@ To get credentials for REST API calls:
 ```bash
 # Server URL and email from jira CLI config
 JIRA_CONFIG="${JIRA_CONFIG_FILE:-$HOME/.config/.jira/.config.yml}"
-JIRA_URL=$(python3 -c "import yaml; print(yaml.safe_load(open('$JIRA_CONFIG'))['server'].rstrip('/'))")
-JIRA_EMAIL=$(python3 -c "import yaml; print(yaml.safe_load(open('$JIRA_CONFIG'))['login'])")
+JIRA_URL=$(sed -n 's/^server:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | head -1 | sed 's:/*$::')
+JIRA_EMAIL=$(sed -n 's/^login:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | head -1)
 
 # API token from environment (required)
 echo $JIRA_API_TOKEN
