@@ -27,6 +27,10 @@ History starts here: earlier work is in the git log, not in this file.
   `jira/.config.json`. Rename yours to keep the setting.
 - **`release` no longer offers a changelog update after every PR.** It still offers one after a
   user-facing feature in a repo that has a release convention.
+- **`/pr-comments` runs from start to finish without asking for confirmation.** Invoking it authorizes
+  the commits, pushes, replies and resolved threads; it only asks about business rules the code does
+  not settle, and only after publishing the rest. `full-auto` still repeats after each new review, now
+  for at most 5 rounds.
 
 ### Fixed
 
@@ -36,6 +40,9 @@ History starts here: earlier work is in the git log, not in this file.
   its quick example for creating an issue now goes through approval and the duplicate check.
 - **`release` no longer misses commits made on the day of the last entry**, and a git error is reported
   instead of being shown as "nothing to release".
+- **`/pr-comments` no longer reports "all clear" when GitHub could not be read** or when the review bot
+  skipped the commit. It also reads PRs with more than 100 threads, and declined comments no longer
+  restart the `full-auto` loop.
 
 ## 2026-12-16
 
