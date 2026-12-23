@@ -15,6 +15,9 @@ History starts here: earlier work is in the git log, not in this file.
 
 - **The statusline no longer shows the caveman badge.** The reset-times row now ends at the weekly
   reset, and the `caveman` key in `statusline/config.json` does nothing: you can delete it.
+- **`/refactor-code`, `/refactor-components` and `/todo-resolver` left the collection.** Claude does
+  this work well from a plain request. If you installed them, delete their links from
+  `~/.claude/skills/`, `~/.agents/skills/` or `~/.codex/skills/`.
 
 ## 2026-12-16
 

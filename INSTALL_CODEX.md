@@ -42,11 +42,8 @@ The top-level custom skills from this repository:
 - `pr-comments`
 - `pr-review`
 - `pr-screenshots`
-- `refactor-code`
-- `refactor-components`
 - `release`
 - `security-review`
-- `todo-resolver`
 
 Third-party skill from `thirdparty-skills.json`:
 
@@ -272,11 +269,8 @@ rm -f ~/.agents/skills/pr
 rm -f ~/.agents/skills/pr-comments
 rm -f ~/.agents/skills/pr-review
 rm -f ~/.agents/skills/pr-screenshots
-rm -f ~/.agents/skills/refactor-code
-rm -f ~/.agents/skills/refactor-components
 rm -f ~/.agents/skills/release
 rm -f ~/.agents/skills/security-review
-rm -f ~/.agents/skills/todo-resolver
 rm -f ~/.agents/skills/frontend-slides
 ```
 
