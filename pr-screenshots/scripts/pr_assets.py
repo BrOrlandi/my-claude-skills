@@ -197,7 +197,7 @@ def update_pr(pr_number: str, entries: list[tuple[str, str]]) -> None:
     new_section = build_screenshots_section(entries)
 
     if SCREENSHOTS_PATTERN.search(current_body):
-        new_body = SCREENSHOTS_PATTERN.sub(new_section.rstrip("\n"), current_body)
+        new_body = SCREENSHOTS_PATTERN.sub(lambda _: new_section.rstrip("\n"), current_body)
     else:
         separator = "\n\n" if current_body and not current_body.endswith("\n\n") else ""
         new_body = current_body + separator + new_section

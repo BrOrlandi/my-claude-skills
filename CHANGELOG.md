@@ -31,6 +31,9 @@ History starts here: earlier work is in the git log, not in this file.
   the commits, pushes, replies and resolved threads; it only asks about business rules the code does
   not settle, and only after publishing the rest. `full-auto` still repeats after each new review, now
   for at most 5 rounds.
+- **`pr-screenshots` now runs on its own right after a PR with a visible frontend change**, and no longer
+  asks you to approve the list, the captions and each image: it checks the images itself before
+  publishing.
 
 ### Fixed
 
@@ -43,6 +46,8 @@ History starts here: earlier work is in the git log, not in this file.
 - **`/pr-comments` no longer reports "all clear" when GitHub could not be read** or when the review bot
   skipped the commit. It also reads PRs with more than 100 threads, and declined comments no longer
   restart the `full-auto` loop.
+- **`pr-screenshots` no longer stashes or reverts your working tree.** Temporary code changes happen in a
+  throwaway worktree. Labels with backslashes no longer break the PR update.
 
 ## 2026-12-16
 
