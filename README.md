@@ -86,7 +86,6 @@ Codex CLI users: [INSTALL_CODEX.md](INSTALL_CODEX.md).
 | **jira**                | Work with Jira issues through the jira CLI and REST API: view, search, create, move, assign and comment with @mentions that notify, and report who did what. Finds the project from the repo and remembers your choice per clone | Autonomous |
 | **jira-link**           | Link a GitHub PR and its Jira issue in both directions: key at the start of the title, clickable link in the body, PR as a web link on the issue. Optionally moves the issue as the PR advances. Runs after `/pr` for configured orgs | Autonomous |
 | **pr-comments**         | Address the open review comments of a PR: check each one against the code and the repo's rules, fix or decline, commit, push, reply and resolve the threads, without confirmation gates. `full-auto` repeats after each new review | Autonomous |
-| **pr-review**           | Review a GitHub PR and submit a single review with inline comments identifying bugs, security vulnerabilities, performance issues, and suggesting improvements | Autonomous |
 | **pr-screenshots**      | Capture screenshots or a GIF of the UI a PR changes, highlight the changed component, upload them uncompressed to a `pr-assets` orphan branch, and add a Screenshots section to the PR description. A `local` mode saves to Downloads instead of uploading | Autonomous |
 | **security-review**     | Scan code for security vulnerabilities (hardcoded secrets, env var exposure, injection, auth issues), generate SECURITY.md guidelines, or verify compliance with existing security rules | Autonomous |
 | **ask**                 | Make Claude ask you clarifying questions with the AskUserQuestion tool before doing the task, until nothing important is left open | Explicit only |
@@ -95,7 +94,7 @@ Codex CLI users: [INSTALL_CODEX.md](INSTALL_CODEX.md).
 | **skill-creator**       | Guide for creating effective skills that extend Claude's capabilities. From [Anthropic's skills repo](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | Autonomous |
 
 - **Autonomous**: Claude can activate the skill on its own when it detects a relevant context (e.g., linking a PR to Jira after creating it).
-- **Explicit only**: The skill only runs when you invoke it directly (e.g., `/pr-review 123`). Claude will not trigger it autonomously.
+- **Explicit only**: The skill only runs when you invoke it directly (e.g., `/done`). Claude will not trigger it autonomously.
 
 ### Where `/done` registers tasks
 

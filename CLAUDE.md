@@ -8,7 +8,7 @@ A personal collection of reusable Claude Code **skills**, **commands**, **hooks*
 
 ## Repository Structure
 
-- **Top-level skill folders** (`pr-comments/`, `pr-review/`, `release/`, …): Custom skills authored in this repo. Each contains a `SKILL.md`.
+- **Top-level skill folders** (`pr-comments/`, `jira-link/`, `release/`, …): Custom skills authored in this repo. Each contains a `SKILL.md`.
 - **`commands/`**: Custom slash commands (`.md` files) — `/sync-env-to-github`.
 - **`commit/` and `pr/`**: The `commit` and `pr` skills (structured commits; create/update pull requests against the repo's default base branch). Invoked via `/commit` and `/pr` or auto-triggered; replaced the former `/commit` and `/pr` commands.
 - **`skills/`**: Git submodule pointing to [Anthropic's skills repo](https://github.com/anthropics/skills). Contains the `skill-creator` skill and many reference skills. This is a separate git repo — do not modify files inside it directly.

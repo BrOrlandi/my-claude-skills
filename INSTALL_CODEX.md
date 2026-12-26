@@ -41,7 +41,6 @@ The top-level custom skills from this repository:
 - `jira-link`
 - `pr`
 - `pr-comments`
-- `pr-review`
 - `pr-screenshots`
 - `release`
 - `security-review`
@@ -269,7 +268,6 @@ rm -f ~/.agents/skills/commit
 rm -f ~/.agents/skills/done
 rm -f ~/.agents/skills/pr
 rm -f ~/.agents/skills/pr-comments
-rm -f ~/.agents/skills/pr-review
 rm -f ~/.agents/skills/pr-screenshots
 rm -f ~/.agents/skills/release
 rm -f ~/.agents/skills/security-review
