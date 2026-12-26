@@ -56,6 +56,13 @@ print_tracker() {
   echo "github: $slug (${visibility:-visibility unknown})"
   [ -f "$config" ] && return
 
+  # Project the jira skill saved for this repository.
+  project=$(git config --local --get jira.project)
+  if [ -n "$project" ]; then
+    echo "tracker: jira, project $project (saved by the jira skill)"
+    return
+  fi
+
   owner=$(printf '%s' "${slug%%/*}" | tr '[:upper:]' '[:lower:]')
   if [ -f "$JIRA_LINK_CONFIG" ]; then
     if ! project=$(python3 -c '

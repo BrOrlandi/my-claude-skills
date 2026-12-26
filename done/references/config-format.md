@@ -6,8 +6,8 @@ worktree shares the same file. Outside git, it is `.personal/done.json` in the c
 The file is personal and never committed. The folder ignores itself, through a `.personal/.gitignore`
 whose only content is `*`, so the repository's own `.gitignore` does not change.
 
-It is optional. Without it, `/done` uses Jira for organizations mapped in
-`~/.config/jira-link/config.json`, GitHub issues for the user's own repositories, and asks otherwise.
+It is optional. Without it, `/done` uses Jira for repositories where the `jira` skill saved a project and
+for organizations mapped in `~/.config/jira-link/config.json`, GitHub issues for the user's own repositories, and asks otherwise.
 
 ## Format
 

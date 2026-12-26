@@ -103,13 +103,15 @@ message and list the links of what was registered.
 The `tracker` line of the script says where tasks go, from the first of these that applies:
 
 1. `.personal/done.json` in the repository: the user's own choice for this project.
-2. The repository's GitHub organization is mapped in `~/.config/jira-link/config.json`: Jira, in that
-   project.
-3. The repository belongs to the user's own GitHub account: GitHub issues there.
-4. Nothing matched: `unset`. Ask where this project keeps its tasks and save the answer. Ask only when
+2. The `jira` skill saved a project for this repository (`git config --local jira.project`): Jira, in it.
+3. The repository's GitHub organization is mapped in `~/.config/jira-link/config.json`: Jira, in that
+   project. This is a default for the whole organization: if this session's branch, PRs or issues use
+   another project key, suggest that one and offer to save it.
+4. The repository belongs to the user's own GitHub account: GitHub issues there.
+5. Nothing matched: `unset`. Ask where this project keeps its tasks and save the answer. Ask only when
    there is something to register.
 
-If the project's `CLAUDE.md`/`AGENTS.md` names a tracker, it wins over 2 and 3. The user can change the
+If the project's `CLAUDE.md`/`AGENTS.md` names a tracker, it wins over 2, 3 and 4. The user can change the
 choice at any time ("tasks here go to Jira, project ABC"): save it. The format is in
 [references/config-format.md](references/config-format.md).
 
