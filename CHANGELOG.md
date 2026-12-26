@@ -11,6 +11,15 @@ History starts here: earlier work is in the git log, not in this file.
 
 ## 2026-12-26
 
+### Added
+
+- **`/done` — check that nothing was left behind before closing a session.** It goes back over the
+  conversation and the real state of the repositories (uncommitted files, unpushed commits, PR, checks)
+  and lists what the agent can finish now, what depends on you and what can wait, or says in capitals
+  that everything is finished. What can wait goes to GitHub issues, Jira or wherever you say that
+  project keeps its tasks, saved per repository in an uncommitted `.personal/done.json`. It also runs in
+  Codex and Antigravity: see the [README](README.md#where-done-registers-tasks).
+
 ### Changed
 
 - **`/pr` is much shorter and puts the target repo's rules first.** Every PR now lists, in a table, each

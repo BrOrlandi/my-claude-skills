@@ -142,12 +142,15 @@ Install each chosen skill:
 ln -s "$REPO/<skill>/" ~/.claude/skills/<skill>
 ```
 
-Two skills read an optional private config that is **gitignored** and never published. Mention them
+These skills read an optional private config that is **gitignored** and never published. Mention them
 only if the user installed them:
 
 - **`pr`** — `pr/config.json` sets default reviewers per repository.
   `cp $REPO/pr/config.example.json $REPO/pr/config.json`, then list the repositories. Without it, PRs get
   no reviewers requested. See `pr/references/config-format.md`.
+- **`done`** — needs no setup. `/done` remembers where each project registers tasks in
+  `.personal/done.json`, inside that project and never committed. See
+  `done/references/config-format.md`.
 - Any other skill shipping a `config.example.json` follows the same pattern.
 
 Finally, tell them skills are available after a **restart of Claude Code** (or `/exit` and reopen).

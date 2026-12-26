@@ -1,0 +1,6 @@
+interface:
+  display_name: "Done"
+  short_description: "Check if the session has anything pending"
+  default_prompt: "Use $done to check whether anything is still pending in this session."
+policy:
+  allow_implicit_invocation: false

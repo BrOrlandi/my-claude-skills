@@ -90,11 +90,27 @@ Codex CLI users: [INSTALL_CODEX.md](INSTALL_CODEX.md).
 | **pr-screenshots**      | Capture screenshots or a GIF of the UI a PR changes, highlight the changed component, upload them uncompressed to a `pr-assets` orphan branch, and add a Screenshots section to the PR description. A `local` mode saves to Downloads instead of uploading | Autonomous |
 | **security-review**     | Scan code for security vulnerabilities (hardcoded secrets, env var exposure, injection, auth issues), generate SECURITY.md guidelines, or verify compliance with existing security rules | Autonomous |
 | **ask**                 | Make Claude ask you clarifying questions with the AskUserQuestion tool before doing the task, until nothing important is left open | Explicit only |
+| **done**                | Check whether the session can be closed: what is still pending, what the agent can finish now, what depends on you, and what can wait as a GitHub issue, a Jira task or in the project's own tracker. Works in Claude Code, Codex (`$done`) and Antigravity | Explicit only |
 | **autonomous-mode**     | Carry a task to completion without mid-flight questions — decide on ambiguities, log the calls, park real doubts for a single review at the end. Triggers on "modo autônomo", "não me interrompa", "work autonomously", "just finish it" and similar | Autonomous |
 | **skill-creator**       | Guide for creating effective skills that extend Claude's capabilities. From [Anthropic's skills repo](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | Autonomous |
 
 - **Autonomous**: Claude can activate the skill on its own when it detects a relevant context (e.g., linking a PR to Jira after creating it).
 - **Explicit only**: The skill only runs when you invoke it directly (e.g., `/pr-review 123`). Claude will not trigger it autonomously.
+
+### Where `/done` registers tasks
+
+`/done` suggests Jira for organizations mapped in the **jira-link** config, GitHub issues for your own
+repositories, and asks otherwise. To choose for one project, tell it (`/done tasks here go to Jira,
+project ABC`) and it saves the answer in `.personal/done.json` inside that repository. The folder
+ignores itself, so it is never committed, and all worktrees share it. Schema:
+[`done/references/config-format.md`](done/references/config-format.md).
+
+To use the skill outside Claude Code, link it into the other agents too:
+
+```bash
+ln -s "$PWD/done" ~/.agents/skills/done          # Codex
+ln -s "$PWD/done" ~/.gemini/config/skills/done   # Antigravity
+```
 
 ### Default PR Reviewers
 

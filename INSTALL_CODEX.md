@@ -36,6 +36,7 @@ The top-level custom skills from this repository:
 
 - `autonomous-mode`
 - `commit`
+- `done`
 - `jira`
 - `jira-link`
 - `pr`
@@ -265,6 +266,7 @@ rm -f ~/.agents/skills/jira
 rm -f ~/.agents/skills/jira-link
 rm -f ~/.agents/skills/autonomous-mode
 rm -f ~/.agents/skills/commit
+rm -f ~/.agents/skills/done
 rm -f ~/.agents/skills/pr
 rm -f ~/.agents/skills/pr-comments
 rm -f ~/.agents/skills/pr-review

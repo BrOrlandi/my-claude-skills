@@ -39,7 +39,9 @@ A command is a single `.md` file in `commands/` with YAML frontmatter (`allowed-
 - The `pr` skill targets the repository's default base branch (detected via `gh`, e.g. `main` or `develop`), not a hardcoded `main`.
 - Docs and code comments are written in English, including the hook scripts.
 - When a skill, hook or statusline option changes, the copy in `README.md`, the folder's own `README.md` and `INSTALL_CLAUDE.md` must stay in sync — the install prompt reads them out loud to whoever is installing.
-- **Private, work-specific settings go in a skill-local `config.json`**, which `.gitignore` excludes via `**/config.json`. Commit a `config.example.json` next to it as the public template, and document the schema in the skill's `references/config-format.md`. Skills read it through the install symlink at `~/.claude/skills/<skill>/config.json` and must degrade silently when it is absent. Examples: `pr/config.json` maps a repository to its default PR reviewers; `statusline/config.json` picks which statusline rows to render.
+- **Private, work-specific settings go in a skill-local `config.json`**, which `.gitignore` excludes via `**/config.json`. Commit a `config.example.json` next to it as the public template, and document the schema in the skill's `references/config-format.md`. Skills read it through the install symlink at `~/.claude/skills/<skill>/config.json` and must degrade silently when it is absent. Settings that belong to one
+  target repository go in that repository's `.personal/<skill>.json` instead, a folder that ignores
+  itself with a `.gitignore` of `*` (`done/references/config-format.md`). Examples: `pr/config.json` maps a repository to its default PR reviewers; `statusline/config.json` picks which statusline rows to render.
 
 ## Release & Changelog
 
