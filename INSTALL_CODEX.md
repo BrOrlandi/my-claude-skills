@@ -43,7 +43,6 @@ The top-level custom skills from this repository:
 - `pr-comments`
 - `pr-screenshots`
 - `release`
-- `security-review`
 
 Third-party skill from `thirdparty-skills.json`:
 
@@ -270,7 +269,6 @@ rm -f ~/.agents/skills/pr
 rm -f ~/.agents/skills/pr-comments
 rm -f ~/.agents/skills/pr-screenshots
 rm -f ~/.agents/skills/release
-rm -f ~/.agents/skills/security-review
 rm -f ~/.agents/skills/frontend-slides
 ```
 

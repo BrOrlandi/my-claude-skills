@@ -48,6 +48,9 @@ History starts here: earlier work is in the git log, not in this file.
   on a PR with `--comment`, and [agentic-reviewer](https://github.com/BrOrlandi/agentic-reviewer) reviews a
   PR and follows it until approval. Delete the old link from `~/.claude/skills/`, `~/.agents/skills/` or
   `~/.codex/skills/`.
+- **`/security-review` left the collection.** It hid the Claude Code command of the same name, which reviews
+  everything your branch changes. Delete the old link to get the built-in one back. For an audit of the whole
+  project, just ask Claude for it.
 - **RTK is no longer suggested by the install guide or the hooks documentation.** If you use its hook,
   nothing changes: it was never installed from here.
 
