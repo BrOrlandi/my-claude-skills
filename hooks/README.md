@@ -15,7 +15,6 @@ walks through them one by one and merges the JSON for you.
 | **Sounds** | `Notification`, `Stop`, `PreCompact` | macOS (`afplay`) | — | Plays a sound when Claude needs you, when a turn ends, and before a context compaction |
 | **Last prompt** | `UserPromptSubmit`, `SessionEnd` | any | `jq` | Saves your last prompt so the statusline can show it back to you |
 | **Caffeinate** | `UserPromptSubmit`, `PreToolUse`, `Stop`, `SessionEnd` | macOS only | — | Keeps the Mac awake while Claude is working, releases it when the turn ends |
-| **RTK rewrite** | `PreToolUse` (Bash) | any | [rtk](https://github.com/rtk-ai/rtk), `jq` | Optional, third-party: rewrites shell commands to their token-cheap `rtk` equivalent |
 
 ```
 hooks/
@@ -217,52 +216,6 @@ The guard is idempotent: it only restarts `caffeinate` when the current assertio
 
 Verify it works: start a long task and run `pmset -g assertions | grep caffeinate` — you should
 see an assertion while the turn runs and none a few seconds after it ends.
-
----
-
-## RTK rewrite (optional, third-party)
-
-[RTK](https://github.com/rtk-ai/rtk) ("Rust Token Killer") is a separate open-source CLI that
-proxies common dev commands and returns a compacted version of their output — `rtk git status`
-instead of `git status`, and so on. On noisy commands it cuts most of the output tokens, which
-matters when the agent runs dozens of them per session.
-
-Its `PreToolUse` hook intercepts every Bash command, asks `rtk rewrite` whether there is a cheaper
-equivalent, and swaps the command in when there is. The hook is a thin wrapper — all rewrite rules
-live in the `rtk` binary itself.
-
-**Not shipped here**, deliberately: the script is versioned alongside the binary (it checks for
-`rtk >= 0.23.0` and carries its own checksum), so vendoring a copy in this repo would go stale.
-Install it from RTK's own installer, which writes `~/.claude/hooks/rtk-rewrite.sh` and can wire the
-settings entry for you:
-
-```bash
-# see https://github.com/rtk-ai/rtk#installation
-rtk --version   # must be >= 0.23.0
-```
-
-The resulting settings entry looks like this — note the `Bash` matcher, unlike the others here:
-
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          { "type": "command", "command": "~/.claude/hooks/rtk-rewrite.sh" }
-        ]
-      }
-    ]
-  }
-}
-```
-
-Requires `jq`. If `rtk` or `jq` is missing the hook prints a warning and passes the command through
-unchanged, so a broken install degrades to "no rewriting" rather than to a broken session.
-
-> Heads-up: there is a name collision with a different `rtk` (Rust Type Kit). If `rtk gain` fails,
-> you have the wrong binary.
 
 ---
 

@@ -139,7 +139,6 @@ Everything this repo ships lives in [`hooks/`](hooks/): the scripts, the sounds 
 | **Sounds** | `Notification`, `Stop`, `PreCompact` | macOS (`afplay`) | Plays `bell-notification.wav` when Claude needs you, a muted marimba tap when a turn ends, and the Imperial March beep right before a context compaction |
 | **Last prompt** | `UserPromptSubmit`, `SessionEnd` | any (needs `jq`) | Saves your last prompt locally so the statusline can show it back to you |
 | **Caffeinate** | `UserPromptSubmit`, `PreToolUse`, `Stop`, `SessionEnd` | macOS only | Keeps the Mac awake while Claude is working, and lets it sleep the moment the turn ends |
-| **RTK rewrite** | `PreToolUse` (Bash) | any, third-party | Optional: rewrites shell commands to their token-cheap [`rtk`](https://github.com/rtk-ai/rtk) equivalent. Documented here, installed from RTK |
 
 See [`hooks/README.md`](hooks/README.md) for what each one does in detail, the exact JSON, and how
 to merge it into an existing `settings.json`.

@@ -9,6 +9,13 @@ number and no tags** — you install whatever `main` has, with `./install.sh`
 
 History starts here: earlier work is in the git log, not in this file.
 
+## 2026-12-26
+
+### Removed
+
+- **RTK is no longer suggested by the install guide or the hooks documentation.** If you use its hook,
+  nothing changes: it was never installed from here.
+
 ## 2026-12-23
 
 ### Removed

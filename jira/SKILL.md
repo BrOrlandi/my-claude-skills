@@ -84,7 +84,7 @@ When creating issues, follow this process:
 
 ### Robust-call protocol (prevents accidental duplicates)
 
-Shell output may be summarized, truncated, or wrapped by proxies (e.g. `rtk`, pagers). Never retry a create/mutation call just because the response looked "weird" — always inspect the HTTP status and parse the key from a file. If unsure, run the pre/post duplicate check before retrying.
+Shell output may be summarized, truncated, or wrapped by proxies (e.g. pagers). Never retry a create/mutation call just because the response looked "weird" — always inspect the HTTP status and parse the key from a file. If unsure, run the pre/post duplicate check before retrying.
 
 ```bash
 # 1. Pre-check: list last 5 issues reported by me in project $PROJECT

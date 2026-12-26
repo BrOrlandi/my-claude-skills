@@ -265,20 +265,7 @@ Four entries, two scripts: `caffeinate-guard.sh` on `UserPromptSubmit` + `PreToo
 `caffeinate-release.sh` on `Stop` + `SessionEnd`. Worth mentioning that it can't leak — the
 assertion is tied to the Claude process and expires after 30 minutes on its own.
 
-### 4d. RTK — optional, third party
-
-Don't install this one; it belongs to another project. Mention it in one or two lines only if the
-user asks what else is possible, or if `command -v rtk` already finds it:
-
-*"[RTK](https://github.com/rtk-ai/rtk) is a separate CLI that runs common dev commands and returns a
-compacted version of their output. Its `PreToolUse` hook swaps `git status` for `rtk git status` and
-so on, which cuts a good chunk of the tokens an agent burns on shell output. Install it from RTK's
-own installer — this repo only documents it."*
-
-If `rtk` is already installed but the hook isn't wired, show the block from `hooks/README.md` and
-offer to add it (note the `"matcher": "Bash"`, unlike the others).
-
-### 4e. Write the settings
+### 4d. Write the settings
 
 Merge into `~/.claude/settings.json` — **never overwrite the file**. It has one `hooks` object;
 each event key is an array; several scripts can share one event (that's how `save-last-prompt.sh`
