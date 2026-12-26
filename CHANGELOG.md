@@ -18,7 +18,9 @@ History starts here: earlier work is in the git log, not in this file.
   and lists what the agent can finish now, what depends on you and what can wait, or says in capitals
   that everything is finished. What can wait goes to GitHub issues, Jira or wherever you say that
   project keeps its tasks, saved per repository in an uncommitted `.personal/done.json`. It also runs in
-  Codex and Antigravity: see the [README](README.md#where-done-registers-tasks).
+  Codex and Antigravity: see the [README](README.md#where-done-registers-tasks). It also follows the work through commit, push and PR: it warns when
+  a PR was never opened, reads its unresolved comments and says which are worth fixing, and offers to merge
+  when the repository is yours. A PR that only waits for review does not keep the session open.
 
 ### Changed
 
