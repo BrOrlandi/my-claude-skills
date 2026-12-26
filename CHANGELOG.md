@@ -36,6 +36,11 @@ History starts here: earlier work is in the git log, not in this file.
 - **`jira-link` moves issues only if you list your status names** in `statuses`, in its
   [config](jira-link/references/config-format.md). It moves an issue to done only when the whole task is
   complete, and stays silent in organizations that are not mapped. It also finds the key in the branch name.
+- **`autonomous-mode` shows its open questions in the final report**, instead of waiting for you to ask for a
+  review. It also verifies the work before calling it done, and follows the project's rules on what may be
+  committed or pushed without asking.
+- **`/commit` accepts `perf`, `build`, `ci` and `revert`**, and follows the repo's own list of types when it
+  has one.
 
 ### Fixed
 

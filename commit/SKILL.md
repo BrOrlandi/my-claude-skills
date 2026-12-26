@@ -35,8 +35,9 @@ Create coherent, reviewable commits after inspecting the current branch, local c
 
 ## Commit Message Rules
 
-Use `type(scope): description`. Allowed types, and no others: `feat`, `fix`, `docs`, `style`,
-`refactor`, `test`, `chore`.
+Use `type(scope): description`. Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
+`build`, `ci`, `chore`, `revert`. If the repo restricts the types (commitlint config, `CONTRIBUTING.md`), its
+list wins.
 
 Choose a concise scope from the package, feature, module, or component affected. Use imperative mood in the description. Do not mention AI assistance in the commit message: no
 `Co-Authored-By` line for Claude, no session link, no "Generated with" line. This rule is the user's
