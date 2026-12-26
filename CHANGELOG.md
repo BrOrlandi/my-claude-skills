@@ -33,6 +33,14 @@ History starts here: earlier work is in the git log, not in this file.
 - **`jira` finds the project by itself**, from the branch, recent PR titles or your `jira-link` config, and
   asks only when that fails. Your choice is saved per repository in the clone's `.git/config`, never in a
   committed file. `jira/config.json` is no longer used: you can delete it.
+- **`jira-link` moves issues only if you list your status names** in `statuses`, in its
+  [config](jira-link/references/config-format.md). It moves an issue to done only when the whole task is
+  complete, and stays silent in organizations that are not mapped. It also finds the key in the branch name.
+
+### Fixed
+
+- **`jira-link` no longer fails when the PR title has quotes**, and running it again updates the link on the
+  issue instead of adding another one.
 
 ### Removed
 
