@@ -81,9 +81,9 @@ Codex CLI users: [INSTALL_CODEX.md](INSTALL_CODEX.md).
 | Skill                   | Description                                                                                                             | Invocation |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------- |
 | **commit**              | Create structured git commits using conventional commit format with branch and PR checks. Reads the default branch's history to learn whether the repo uses feature branches; where it plainly does not, it records that in `CLAUDE.md`/`AGENTS.md` and stops asking, without a confirmation prompt | Autonomous |
-| **pr**                  | Create or update GitHub pull requests against the repo's default base branch (`main`, `develop`, etc.), using the commit workflow when local changes exist. Every PR lists the environment variables it adds, removes or consumes differently, and new ones get documented in the project (e.g. `.env.example`) before the PR opens. When the repo has a PR template, the body follows it exactly (headings, placeholders, checklists, read from the base branch). Supports `review` to approve title/body before creating | Autonomous |
+| **pr**                  | Create or update a GitHub pull request, following the target repo's own template and PR rules. Every PR lists the environment variables and feature flags it adds, removes or modifies, plus deploy order, risk and verification. Stacks the PR when the branch builds on another open one. `review` shows the title and body before creating | Autonomous |
 | **release**             | Establish and then run a repository's release convention — version bump, changelog, tag, GitHub release, store notes. Records the convention in `.claude/release.json` on first run | Autonomous |
-| **jira**                | Interact with Jira using the jira CLI and REST API. View, create, list, transition, and comment on issues with proper @mentions | Autonomous |
+| **jira**                | Work with Jira issues through the jira CLI and REST API: view, search, create, move, assign and comment with @mentions that notify, and report who did what. Finds the project from the repo and remembers your choice per clone | Autonomous |
 | **jira-link**           | Link GitHub PRs to Jira tasks bidirectionally. Adds Jira issue key to PR title and PR URL as remote link on Jira issue. Auto-triggered after `/pr` for configured orgs | Autonomous |
 | **pr-comments**         | Address the open review comments of a PR: check each one against the code and the repo's rules, fix or decline, commit, push, reply and resolve the threads, without confirmation gates. `full-auto` repeats after each new review | Autonomous |
 | **pr-review**           | Review a GitHub PR and submit a single review with inline comments identifying bugs, security vulnerabilities, performance issues, and suggesting improvements | Autonomous |
@@ -98,8 +98,8 @@ Codex CLI users: [INSTALL_CODEX.md](INSTALL_CODEX.md).
 
 ### Default PR Reviewers
 
-The **pr** skill can request the same reviewer team on every PR opened in a given GitHub
-organization. That mapping is personal, so it lives in `pr/config.json`, which is
+The **pr** skill can request the same reviewers on every PR you open in a given repository.
+That mapping is personal, so it lives in `pr/config.json`, which is
 **gitignored** and never published. Start from the committed template:
 
 ```bash
@@ -108,16 +108,14 @@ cp pr/config.example.json pr/config.json
 
 ```json
 {
-  "orgs": {
-    "acme-inc": {
-      "team_reviewers": ["acme-inc/developers"],
-      "reviewers": []
-    }
+  "reviewers": {
+    "acme-inc/api": ["acme-inc/developers"],
+    "acme-inc/website": ["acme-inc/frontend", "octocat"]
   }
 }
 ```
 
-Repos owned by an org that isn't listed get no reviewers. See
+Repositories that aren't listed get no reviewers. See
 [pr/references/config-format.md](pr/references/config-format.md) for the full format.
 
 ## Commands

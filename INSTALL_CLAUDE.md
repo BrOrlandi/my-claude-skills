@@ -145,8 +145,8 @@ ln -s "$REPO/<skill>/" ~/.claude/skills/<skill>
 Two skills read an optional private config that is **gitignored** and never published. Mention them
 only if the user installed them:
 
-- **`pr`** — `pr/config.json` sets default reviewers per GitHub org.
-  `cp $REPO/pr/config.example.json $REPO/pr/config.json`, then fill in the org. Without it, PRs get
+- **`pr`** — `pr/config.json` sets default reviewers per repository.
+  `cp $REPO/pr/config.example.json $REPO/pr/config.json`, then list the repositories. Without it, PRs get
   no reviewers requested. See `pr/references/config-format.md`.
 - Any other skill shipping a `config.example.json` follows the same pattern.
 

@@ -1,8 +1,6 @@
 {
-  "orgs": {
-    "acme-inc": {
-      "team_reviewers": ["acme-inc/developers"],
-      "reviewers": []
-    }
+  "reviewers": {
+    "acme-inc/api": ["acme-inc/developers"],
+    "acme-inc/website": ["acme-inc/frontend", "octocat"]
   }
 }

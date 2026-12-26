@@ -1,10 +1,8 @@
 # PR Skill Config Format
 
-Local, private configuration for the `pr` skill. Lives at `pr/config.json` inside this
-repo (reachable at `~/.claude/skills/pr/config.json` through the install symlink) and is
-**gitignored** — it holds work-specific settings that must not reach the public repo.
-
-`config.example.json` is the committed template. Copy it and fill in your own values:
+Optional, private configuration for the `pr` skill: who to request as reviewers, per repository. It lives at
+`pr/config.json` (reachable at `~/.claude/skills/pr/config.json` through the install symlink) and is
+**gitignored**, so your repositories and teams never reach the public repo.
 
 ```bash
 cp ~/.claude/skills/pr/config.example.json ~/.claude/skills/pr/config.json
@@ -14,35 +12,24 @@ cp ~/.claude/skills/pr/config.example.json ~/.claude/skills/pr/config.json
 
 ```json
 {
-  "orgs": {
-    "acme-inc": {
-      "team_reviewers": ["acme-inc/developers"],
-      "reviewers": ["octocat"]
-    }
+  "reviewers": {
+    "acme-inc/api": ["acme-inc/developers"],
+    "acme-inc/website": ["acme-inc/frontend", "octocat"]
   }
 }
 ```
 
-### Fields
+- Each key is a repository as `owner/repo`, exactly as `gh repo view --json nameWithOwner -q .nameWithOwner`
+  prints it (case-sensitive).
+- Each value lists GitHub usernames and teams. Teams use the `org/team-slug` form.
 
-| Field | Type | Description |
-| ----- | ---- | ----------- |
-| `orgs` | object | Keyed by GitHub organization login, exactly as `gh repo view --json owner -q '.owner.login'` returns it (case-sensitive). |
-| `orgs.<org>.team_reviewers` | string[] | Teams to request review from, in `org/team-slug` form — the form `gh --add-reviewer` expects. A bare `developers` will not resolve. |
-| `orgs.<org>.reviewers` | string[] | Individual GitHub usernames to request review from. |
+## Rules
 
-Both list fields are optional; omit or leave empty when unused.
+- A repository that is not listed gets no reviewers from the skill. There is no organization-wide default.
+- Reviewers are requested only when the PR is created, not on later updates.
+- If a repository has a `CODEOWNERS` file, GitHub already requests those reviewers: leave it out of this file.
 
-## Resolution Rules
+## Coming from the old format
 
-- The org key must match the repository owner. Repos under an unlisted owner (personal
-  projects, other orgs) get no reviewers — the skill skips the step silently.
-- `team_reviewers` and `reviewers` are merged into a single request.
-- The PR author is never requested as a reviewer; GitHub rejects that.
-- Reviewers already requested on the PR are not re-requested, to avoid re-notifying them.
-
-## Adding an Org
-
-When creating a PR in an org that isn't in the config, the skill asks once whether you
-want default reviewers for that org. Answering with a team or username persists it here;
-declining records nothing and the skill stops asking for the rest of the conversation.
+Until 2026-12-26 the file was keyed by organization (`orgs.<org>.team_reviewers`). That format is now ignored:
+list each repository under `reviewers`.

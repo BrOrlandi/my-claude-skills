@@ -11,6 +11,18 @@ History starts here: earlier work is in the git log, not in this file.
 
 ## 2026-12-26
 
+### Changed
+
+- **`/pr` is much shorter and puts the target repo's rules first.** Every PR now lists, in a table, each
+  environment variable and each feature flag it adds, removes or modifies, plus deploy order, risk and what
+  was not tested. It no longer offers a changelog update or opens the browser.
+- **`/pr` requests default reviewers per repository, not per organization.** `pr/config.json` has a new
+  format and the old one is ignored: see
+  [pr/references/config-format.md](pr/references/config-format.md).
+- **`jira` finds the project by itself**, from the branch, recent PR titles or your `jira-link` config, and
+  asks only when that fails. Your choice is saved per repository in the clone's `.git/config`, never in a
+  committed file. `jira/config.json` is no longer used: you can delete it.
+
 ### Removed
 
 - **RTK is no longer suggested by the install guide or the hooks documentation.** If you use its hook,

@@ -16,7 +16,7 @@ JIRA_URL=$(sed -n 's/^server:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | he
 JIRA_EMAIL=$(sed -n 's/^login:[[:space:]]*//p' "$JIRA_CONFIG" | tr -d "\"' " | head -1)
 
 # API token from environment (required)
-echo $JIRA_API_TOKEN
+[ -n "$JIRA_API_TOKEN" ] && echo "token is set"
 ```
 
 All API calls use Basic Auth: `-u "$JIRA_EMAIL:$JIRA_API_TOKEN"`
